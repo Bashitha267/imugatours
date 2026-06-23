@@ -7,7 +7,7 @@ if (isset($_GET['switch'])) {
 }
 
 // Cookie-based redirection routing
-if (isset($_COOKIE['selected_country']) && !isset($_GET['select'])) {
+if (isset($_COOKIE['selected_country']) && !isset($_GET['select']) && !isset($_GET['country'])) {
     $country = $_COOKIE['selected_country'];
     if (in_array($country, ['maldives', 'sri-lanka', 'india'])) {
         header('Location: ' . $country . '.php');

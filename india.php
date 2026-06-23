@@ -42,9 +42,8 @@
 
             <!-- Navigation Header -->
             <header id="main-header" class="absolute top-0 left-0 w-full p-6 md:p-8 flex justify-between items-center z-50 text-roamRoyal transition-colors duration-500">
-                <a href="index.php" class="flex flex-col group">
-                    <span class="font-cinzel text-xl md:text-2xl font-bold tracking-[0.2em] transition-all">IMUGAA TOURS</span>
-                    <span class="text-[8px] md:text-[9px] tracking-[0.3em] opacity-75 uppercase -mt-1 font-medium text-roamGold">India</span>
+                <a href="index.php" class="group">
+                    <span class="font-cinzel text-lg sm:text-xl md:text-2xl font-bold tracking-[0.2em] transition-all">IMUGAA TOURS</span>
                 </a>
                 
                 <div class="flex items-center gap-4 md:gap-8">
@@ -72,12 +71,13 @@
                     </div>
 
                     <nav class="hidden md:flex items-center gap-6 text-[10px] md:text-xs tracking-[0.2em]">
-                        <a href="#experiences" class="nav-link">PLAN YOUR TRIP</a>
-                        <a href="#experiences" id="nav-btn-book" class="border border-roamRoyal/40 rounded-full px-4 py-2 hover:bg-roamRoyal hover:text-white transition-all duration-300">BOOK NOW</a>
+                        <a href="#contact" class="nav-link">PLAN YOUR TRIP</a>
+                        <a href="about.php" class="nav-link">ABOUT US</a>
+                        <a href="login.php" id="nav-btn-login" class="border border-roamRoyal/40 rounded-full px-4 py-2 hover:bg-roamRoyal hover:text-white transition-all duration-300">MEMBER LOGIN</a>
                     </nav>
 
                     <!-- Hamburger Menu Button -->
-                    <button class="p-1 hover:opacity-75 transition-opacity" aria-label="Menu">
+                    <button id="hamburger-btn" class="block md:hidden p-1 hover:opacity-75 transition-opacity" aria-label="Menu">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 8h16M4 16h16"></path>
                         </svg>
@@ -112,7 +112,7 @@
                 <!-- Video Overlay Content (Fades in on scroll) -->
                 <div id="video-overlay" class="video-overlay-content opacity-0">
                     <div class="text-center max-w-2xl px-4">
-                        <span class="font-signature text-white text-5xl md:text-7xl block mb-6 drop-shadow-md">
+                        <span class="font-signature text-white text-3xl sm:text-5xl md:text-7xl block mb-6 drop-shadow-md">
                             #IncredibleIndia
                         </span>
                         <p class="text-[10px] md:text-xs tracking-[0.3em] text-white/90 uppercase mb-8 font-light leading-relaxed">
@@ -262,8 +262,8 @@
                             <div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
                         </div>
                         <!-- Info -->
-                        <div class="p-4 flex-1 flex items-center justify-center text-center">
-                            <h3 class="font-cinzel text-[10px] md:text-xs font-bold text-roamDark tracking-wider uppercase group-hover:text-roamRoyal transition-colors duration-300">
+                        <div class="p-2.5 sm:p-4 flex-1 flex items-center justify-center text-center">
+                            <h3 class="font-cinzel text-[10px] md:text-xs font-bold text-roamDark tracking-wider uppercase group-hover:text-roamGold transition-colors duration-300">
                                 <?php echo $svc['title']; ?>
                             </h3>
                         </div>
@@ -367,6 +367,18 @@
         </div>
     </section>
 
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu" class="fixed inset-0 bg-roamDark/95 z-[100] flex flex-col justify-center items-center gap-8 text-white text-lg tracking-[0.2em] font-medium transition-all duration-300 opacity-0 pointer-events-none">
+        <button id="mobile-menu-close" class="absolute top-6 right-6 p-2 hover:opacity-75 transition-opacity" aria-label="Close menu">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12"></path>
+            </svg>
+        </button>
+        <a href="#contact" class="mobile-nav-link hover:text-roamGold transition-colors">PLAN YOUR TRIP</a>
+        <a href="about.php" class="mobile-nav-link hover:text-roamGold transition-colors">ABOUT US</a>
+        <a href="login.php" class="mobile-nav-link border border-white/40 rounded-full px-6 py-3 hover:bg-white hover:text-roamDark transition-all duration-300">MEMBER LOGIN</a>
+    </div>
+
     <!-- Footer -->
     <footer class="bg-roamDark text-white py-16 px-6 md:px-12 relative z-30">
         <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8 border-b border-white/10 pb-12">
@@ -403,7 +415,7 @@
         const bgTextElements = document.querySelectorAll('.bg-text-el');
         const scrollIndicator = document.getElementById('scroll-indicator');
         const mainHeader = document.getElementById('main-header');
-        const navBtnBook = document.getElementById('nav-btn-book');
+        const navBtnLogin = document.getElementById('nav-btn-login');
         const btnBackToTop = document.getElementById('btn-back-to-top');
 
         function handleScroll() {
@@ -424,8 +436,10 @@
                 scrollIndicator.style.opacity = '';
                 mainHeader.classList.remove('text-roamRoyal');
                 mainHeader.classList.add('text-white');
-                navBtnBook.classList.remove('border-roamRoyal/40', 'hover:bg-roamRoyal', 'hover:text-white');
-                navBtnBook.classList.add('border-white/30', 'hover:bg-white', 'hover:text-roamDark');
+                if (navBtnLogin) {
+                    navBtnLogin.classList.remove('border-roamRoyal/40', 'hover:bg-roamRoyal', 'hover:text-white');
+                    navBtnLogin.classList.add('border-white/30', 'hover:bg-white', 'hover:text-roamDark');
+                }
 
                 // Keep back to top button working on mobile
                 if (rect.bottom < window.innerHeight / 2) {
@@ -481,13 +495,17 @@
             if (clampedProgress > 0.65) {
                 mainHeader.classList.remove('text-roamRoyal');
                 mainHeader.classList.add('text-white');
-                navBtnBook.classList.remove('border-roamRoyal/40', 'hover:bg-roamRoyal', 'hover:text-white');
-                navBtnBook.classList.add('border-white/30', 'hover:bg-white', 'hover:text-roamDark');
+                if (navBtnLogin) {
+                    navBtnLogin.classList.remove('border-roamRoyal/40', 'hover:bg-roamRoyal', 'hover:text-white');
+                    navBtnLogin.classList.add('border-white/30', 'hover:bg-white', 'hover:text-roamDark');
+                }
             } else {
                 mainHeader.classList.remove('text-white');
                 mainHeader.classList.add('text-roamRoyal');
-                navBtnBook.classList.remove('border-white/30', 'hover:bg-white', 'hover:text-roamDark');
-                navBtnBook.classList.add('border-roamRoyal/40', 'hover:bg-roamRoyal', 'hover:text-white');
+                if (navBtnLogin) {
+                    navBtnLogin.classList.remove('border-white/30', 'hover:bg-white', 'hover:text-roamDark');
+                    navBtnLogin.classList.add('border-roamRoyal/40', 'hover:bg-roamRoyal', 'hover:text-white');
+                }
             }
 
             const trackBottom = rect.bottom;
@@ -541,6 +559,42 @@
                         </button>
                     </div>
                 `;
+            });
+        }
+
+        // Country dropdown toggle for mobile/click interaction
+        const countryDropdownBtn = document.querySelector('.country-dropdown button');
+        const countryDropdown = document.querySelector('.country-dropdown');
+        if (countryDropdownBtn && countryDropdown) {
+            countryDropdownBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                countryDropdown.classList.toggle('active');
+            });
+            document.addEventListener('click', () => {
+                countryDropdown.classList.remove('active');
+            });
+        }
+
+        // Mobile Menu Toggle
+        const hamburgerBtn = document.getElementById('hamburger-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileMenuClose = document.getElementById('mobile-menu-close');
+        const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+        if (hamburgerBtn && mobileMenu && mobileMenuClose) {
+            hamburgerBtn.addEventListener('click', () => {
+                mobileMenu.classList.remove('opacity-0', 'pointer-events-none');
+                mobileMenu.classList.add('opacity-100', 'pointer-events-auto');
+            });
+            
+            const closeMenu = () => {
+                mobileMenu.classList.remove('opacity-100', 'pointer-events-auto');
+                mobileMenu.classList.add('opacity-0', 'pointer-events-none');
+            };
+            
+            mobileMenuClose.addEventListener('click', closeMenu);
+            mobileNavLinks.forEach(link => {
+                link.addEventListener('click', closeMenu);
             });
         }
     </script>

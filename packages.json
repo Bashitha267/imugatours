@@ -1,0 +1,58 @@
+[
+  {
+    "id": 1,
+    "title": "Maldives Island Escape (Honeymoon & Romance)",
+    "resort": "Baros Maldives",
+    "duration": "5 Nights / 6 Days",
+    "price": "4500",
+    "image": "https://images.unsplash.com/photo-1514282401047-d79a71a590e8?q=80&w=600&auto=format&fit=crop",
+    "highlights": [
+      "Overwater Villa with private plunge pool",
+      "Sunset dolphin cruise on private dhoni",
+      "Sandbank private candlelight dining",
+      "Daily couples aroma spa therapy"
+    ]
+  },
+  {
+    "id": 2,
+    "title": "Marine Adventure & Manta Ray Safari",
+    "resort": "Dusit Thani Maldives",
+    "duration": "7 Nights / 8 Days",
+    "price": "3800",
+    "image": "https://images.unsplash.com/photo-1544735716-392fe2489ffa?q=80&w=600&auto=format&fit=crop",
+    "highlights": [
+      "Luxury beachfront villa stay",
+      "Snorkeling with Manta Rays in Hanifaru Bay",
+      "Guided house reef night dive",
+      "Briefing by resident marine biologist"
+    ]
+  },
+  {
+    "id": 3,
+    "title": "Ultra-Luxury Lagoon Retreat",
+    "resort": "One&Only Reethi Rah",
+    "duration": "5 Nights / 6 Days",
+    "price": "7200",
+    "image": "https://images.unsplash.com/photo-1506929562872-bb421503ef21?q=80&w=600&auto=format&fit=crop",
+    "highlights": [
+      "Water Villa with private infinity pool",
+      "Private luxury yacht airport transfers",
+      "Bespoke Ayurvedic wellness treatments",
+      "Michelin-star guest chef dinners"
+    ]
+  },
+  {
+    "id": 4,
+    "title": "Family Adventure & Lagoon Fun",
+    "resort": "Kuramathi Maldives",
+    "duration": "6 Nights / 7 Days",
+    "price": "2900",
+    "image": "https://images.unsplash.com/photo-1540555700478-4be289fbecef?q=80&w=600&auto=format&fit=crop",
+    "highlights": [
+      "Deluxe water villa with lagoon access",
+      "Guided family snorkeling safari",
+      "Complimentary kids club activities",
+      "Sunset catamaran family sailing"
+    ]
+  }
+]

@@ -274,6 +274,10 @@ body {
   display: block;
 }
 
+.country-dropdown.active .country-dropdown-content {
+  display: block;
+}
+
 /* Mobile Hero styles: disable zoom, set video as full screen background, show text */
 @media (max-width: 768px) {
   .scroll-track {
