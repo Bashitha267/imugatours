@@ -1,9 +1,14 @@
 <?php
 session_start();
+require_once 'config.php';
 
-// If already logged in, redirect to dashboard
+// If already logged in, redirect
 if (isset($_SESSION['role'])) {
-    header('Location: dashboard.php');
+    if ($_SESSION['role'] === 'admin') {
+        header('Location: dashboard.php');
+    } else {
+        header('Location: sri-lanka.php');
+    }
     exit;
 }
 
@@ -14,21 +19,34 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $username = trim($_POST['username'] ?? '');
     $password = trim($_POST['password'] ?? '');
 
-    if ($username === 'admin') {
-        if ($password === 'admin123') {
-            $_SESSION['role'] = 'admin';
-            $_SESSION['username'] = 'admin';
-            header('Location: dashboard.php');
-            exit;
-        } else {
-            $error = 'Invalid admin credentials.';
+    if (!empty($username) && !empty($password)) {
+        try {
+            $stmt = $pdo->prepare("SELECT * FROM `users` WHERE `username` = ?");
+            $stmt->execute([$username]);
+            $user = $stmt->fetch();
+
+            if ($user && password_verify($password, $user['password'])) {
+                if (isset($user['status']) && $user['status'] !== 'approved') {
+                    $error = 'Your registration request is pending admin approval. You cannot log in yet.';
+                } else {
+                    $_SESSION['role'] = $user['role'];
+                    $_SESSION['username'] = $user['username'];
+                    
+                    if ($user['role'] === 'admin') {
+                        header('Location: dashboard.php');
+                    } else {
+                        header('Location: sri-lanka.php'); // Members stay on website
+                    }
+                    exit;
+                }
+            } else {
+                $error = 'Invalid username or password.';
+            }
+        } catch (PDOException $e) {
+            $error = 'Database error: ' . $e->getMessage();
         }
     } else {
-        // Any other username (or empty) is logged in as member
-        $_SESSION['role'] = 'member';
-        $_SESSION['username'] = !empty($username) ? $username : 'Guest Member';
-        header('Location: dashboard.php');
-        exit;
+        $error = 'Please enter both username and password.';
     }
 }
 ?>
@@ -130,7 +148,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     <input type="password" name="password" id="password" class="block py-3 px-0 w-full text-sm text-roamDark bg-transparent border-0 border-b border-gray-300 appearance-none focus:outline-none focus:ring-0 focus:border-roamTeal peer" placeholder=" " />
                     <label for="password" class="peer-focus:font-semibold absolute text-xs text-gray-400 duration-300 transform -translate-y-5 scale-75 top-3.5 -z-10 origin-[0] peer-focus:start-0 peer-focus:text-roamTeal peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-5 uppercase tracking-wider font-bold">Password</label>
                     <div class="flex justify-between items-center mt-2">
-                        <span class="text-[8px] text-gray-400 uppercase tracking-wider">* Password required only for admin</span>
+                        <span class="text-[8px] text-gray-400 uppercase tracking-wider">* Password: admin123 (Admin) | member123 (Member)</span>
                         <a href="#" class="text-[9px] text-roamGold uppercase tracking-wider hover:underline">Forgot password?</a>
                     </div>
                 </div>
@@ -144,8 +162,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <!-- Register Section -->
             <div class="mt-8 text-center">
                 <p class="text-[10px] text-gray-400 uppercase tracking-widest mb-3">New User?</p>
-                <a href="index.php#contact" class="inline-block w-full border border-gray-300 text-gray-600 hover:bg-gray-50 hover:text-roamDark rounded-md py-3 text-xs font-semibold tracking-widest uppercase transition-all">
-                    Request Access
+                <a href="register.php" class="inline-block w-full border border-gray-300 text-gray-600 hover:bg-gray-50 hover:text-roamDark rounded-md py-3 text-xs font-semibold tracking-widest uppercase transition-all">
+                    Register
                 </a>
             </div>
         </div>

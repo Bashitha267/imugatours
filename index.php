@@ -9,7 +9,7 @@ if (isset($_GET['switch'])) {
 // Cookie-based redirection routing
 if (isset($_COOKIE['selected_country']) && !isset($_GET['select']) && !isset($_GET['country'])) {
     $country = $_COOKIE['selected_country'];
-    if (in_array($country, ['maldives', 'sri-lanka', 'india'])) {
+    if (in_array($country, ['sri-lanka', 'india'])) {
         header('Location: ' . $country . '.php');
         exit;
     }
@@ -18,7 +18,7 @@ if (isset($_COOKIE['selected_country']) && !isset($_GET['select']) && !isset($_G
 // Handle set selection
 if (isset($_GET['country'])) {
     $country = $_GET['country'];
-    if (in_array($country, ['maldives', 'sri-lanka', 'india'])) {
+    if (in_array($country, ['sri-lanka', 'india'])) {
         setcookie('selected_country', $country, time() + (86400 * 30), '/'); // 30 days
         header('Location: ' . $country . '.php');
         exit;
@@ -105,24 +105,7 @@ if (isset($_GET['country'])) {
             </div>
         </a>
 
-        <!-- Maldives Card -->
-        <a href="index.php?country=maldives" 
-           class="country-card flex-1 flex flex-col justify-end group cursor-pointer"
-           data-bg="maldives">
-            <div class="country-bg maldives-bg"></div>
-            <div class="relative z-10 transition-all duration-500">
-                <span class="font-playfair text-roamGold text-2xl md:text-3xl italic block mb-2 opacity-80">02</span>
-                <h2 class="font-cinzel text-3xl md:text-5xl font-bold tracking-[0.1em] text-white country-title mb-2">
-                    MALDIVES
-                </h2>
-                <p class="text-xs md:text-sm text-gray-300 font-light tracking-wide max-w-sm mb-6 country-btn opacity-60">
-                    Indulge in turquoise waters, overwater luxury villas, and secluded private sandbanks.
-                </p>
-                <div class="country-btn inline-flex items-center gap-2 text-roamGold font-semibold text-xs tracking-[0.2em] uppercase border-b border-roamGold/30 pb-1 group-hover:border-roamGold transition-all">
-                    Enter Journey <span class="group-hover:translate-x-1 transition-transform">→</span>
-                </div>
-            </div>
-        </a>
+
 
         <!-- India Card -->
         <a href="index.php?country=india" 
@@ -130,7 +113,7 @@ if (isset($_GET['country'])) {
            data-bg="india">
             <div class="country-bg india-bg"></div>
             <div class="relative z-10 transition-all duration-500">
-                <span class="font-playfair text-roamGold text-2xl md:text-3xl italic block mb-2 opacity-80">03</span>
+                <span class="font-playfair text-roamGold text-2xl md:text-3xl italic block mb-2 opacity-80">02</span>
                 <h2 class="font-cinzel text-3xl md:text-5xl font-bold tracking-[0.1em] text-white country-title mb-2">
                     INDIA
                 </h2>

@@ -22,6 +22,17 @@
     </script>
     <!-- Custom Style Sheet -->
     <link rel="stylesheet" href="style.css">
+    <style>
+        /* Quick-filter pill active override */
+        #filter-all.bg-roamRoyal,
+        #filter-kerala.bg-roamRoyal,
+        #filter-south.bg-roamRoyal,
+        #filter-north.bg-roamRoyal,
+        #filter-himalayas.bg-roamRoyal {
+            background: #1a2e40 !important;
+            color: #fff !important;
+        }
+    </style>
 </head>
 <body class="bg-roamMarble text-roamRoyal">
 
@@ -54,9 +65,6 @@
                             <svg class="w-2.5 h-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </button>
                         <div class="country-dropdown-content">
-                            <a href="index.php?country=maldives">
-                                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> Maldives
-                            </a>
                             <a href="index.php?country=sri-lanka">
                                 <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span> Sri Lanka
                             </a>
@@ -118,7 +126,7 @@
                         <p class="text-[10px] md:text-xs tracking-[0.3em] text-white/90 uppercase mb-8 font-light leading-relaxed">
                             Meaningful journeys, lasting memories.
                         </p>
-                        <a href="#experiences" class="inline-block text-[10px] md:text-xs tracking-[0.2em] font-semibold text-white uppercase border border-white rounded-full px-8 py-3.5 hover:bg-white hover:text-roamDark transition-all duration-300 shadow-lg">
+                        <a href="#packages-section" class="inline-block text-[10px] md:text-xs tracking-[0.2em] font-semibold text-white uppercase border border-white rounded-full px-8 py-3.5 hover:bg-white hover:text-roamDark transition-all duration-300 shadow-lg">
                             Explore Your India Escape
                         </a>
                     </div>
@@ -133,6 +141,187 @@
 
         </div>
     </div>
+
+    <!-- Packages Section -->
+    <section id="packages-section" class="relative z-30 bg-roamMarble py-24 px-6 md:px-12 max-w-7xl mx-auto">
+        <div class="text-center mb-12">
+            <span class="text-roamGold font-semibold text-xs tracking-[0.3em] uppercase block mb-3">EXCLUSIVE ACTIVE ESCAPES</span>
+            <h2 class="font-cinzel text-3xl md:text-5xl font-bold text-roamRoyal tracking-wide">
+                CURATED TOURS & PACKAGES
+            </h2>
+            <div class="w-12 h-[1px] bg-roamRoyal mx-auto mt-6"></div>
+        </div>
+
+        <!-- Regional Info Banner -->
+        <?php
+        $regionData = [
+            'kerala'     => [
+                'tag'   => 'God\'s Own Country',
+                'title' => 'Kerala – Backwaters, Beaches & Western Ghats',
+                'desc'  => 'Paddle through serene backwater canals, trek misty mountains, and cycle through lush spice gardens and coastal villages. Kerala offers an unmatched blend of nature, culture, and adventure.',
+                'img'   => 'https://offbeatpedals.com/wp-content/uploads/2023/03/alleppey-to-mararri-paddy-fields-1-e1747012278582-600x420.jpg',
+            ],
+            'tamil-nadu' => [
+                'tag'   => 'Land of Temples',
+                'title' => 'Tamil Nadu – Ancient Temples & Coastal Roads',
+                'desc'  => 'Cycle from the UNESCO heritage temples of Mahabalipuram to the colonial charm of Pondicherry and the misty Nilgiri hills. A journey through ancient civilizations and breathtaking landscapes.',
+                'img'   => 'https://offbeatpedals.com/wp-content/uploads/2025/03/IMG_20250112_131527-600x420.jpg',
+            ],
+            'karnataka'  => [
+                'tag'   => 'Land of Diversity',
+                'title' => 'Karnataka – Coffee Estates, Palaces & Wildlife',
+                'desc'  => 'Ride through the royal city of Mysore, coffee-scented Coorg hills, and Bandipur\'s wildlife-rich forests. Karnataka combines regal heritage with remarkable natural beauty on every route.',
+                'img'   => 'https://offbeatpedals.com/wp-content/uploads/2020/06/athoor-1-600x420.jpg',
+            ],
+            'goa'        => [
+                'tag'   => 'Pearl of the Orient',
+                'title' => 'Goa – Beaches, Spice Trails & Coastal Cycling',
+                'desc'  => 'Start your South India cycling adventure from Goa\'s golden beaches and wind your way south through fishing villages, coconut groves, and the stunning Konkan coastline.',
+                'img'   => 'https://offbeatpedals.com/wp-content/uploads/2024/07/athirapally-cycling-1-600x420.jpg',
+            ],
+            'rajasthan'  => [
+                'tag'   => 'Land of Kings',
+                'title' => 'Rajasthan – Desert Dunes, Forts & Royal Heritage',
+                'desc'  => 'Pedal through golden deserts, majestic forts, and vibrant royal cities. Rajasthan offers an extraordinary cycling experience through ancient caravan routes and Mughal heritage sites.',
+                'img'   => 'https://offbeatpedals.com/wp-content/uploads/2021/07/rajasthan-rural-cyling-passing-by-villagers-1-600x420.jpg',
+            ],
+            'himalayas'  => [
+                'tag'   => 'Roof of the World',
+                'title' => 'Himalayas – High Passes, Monasteries & Glaciers',
+                'desc'  => 'Conquer the world\'s highest roads and cycle through breathtaking Himalayan landscapes. From Leh Ladakh to pristine mountain valleys, this is the ultimate challenge for adventure cyclists.',
+                'img'   => 'https://offbeatpedals.com/wp-content/uploads/2023/04/leh-to-kovalam-cycling-1-600x420.jpg',
+            ],
+        ];
+        foreach ($regionData as $rKey => $rInfo): ?>
+        <div id="banner-<?php echo $rKey; ?>" class="region-info-banner hidden mb-10 rounded-2xl overflow-hidden shadow-sm border border-roamRoyal/10">
+            <div class="grid grid-cols-1 md:grid-cols-5">
+                <div class="md:col-span-2 h-48 md:h-auto bg-cover bg-center" style="background-image:url('<?php echo $rInfo['img']; ?>'); min-height:200px;"></div>
+                <div class="md:col-span-3 p-8 bg-roamRoyal text-white flex flex-col justify-center">
+                    <p class="text-roamGold text-[10px] font-bold tracking-[0.3em] uppercase mb-2"><?php echo $rInfo['tag']; ?></p>
+                    <h3 class="font-cinzel text-xl md:text-2xl font-bold mb-3 tracking-wide"><?php echo $rInfo['title']; ?></h3>
+                    <p class="text-white/80 text-xs leading-relaxed font-light"><?php echo $rInfo['desc']; ?></p>
+                </div>
+            </div>
+        </div>
+        <?php endforeach; ?>
+
+        <!-- Filter Controls & Search Box -->
+        <div class="bg-white rounded-3xl p-6 md:p-8 shadow-sm border border-roamRoyal/10 mb-12">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+                <!-- Location Quick-Filter Pills -->
+                <div class="flex flex-wrap gap-2.5 justify-center md:justify-start w-full md:w-auto">
+                    <button onclick="filterRegionQuick('all')" id="filter-all" class="category-filter-btn bg-roamRoyal text-white shadow-md rounded-full px-5 py-2 text-xs font-bold uppercase tracking-wider transition-all duration-300">
+                        🗺️ All Tours
+                    </button>
+                    <button onclick="filterRegionQuick('kerala')" id="filter-kerala" class="category-filter-btn bg-white text-roamRoyal border border-roamRoyal/15 rounded-full px-5 py-2 text-xs font-bold uppercase tracking-wider transition-all duration-300 hover:border-roamRoyal hover:shadow-md">
+                        🌴 Kerala
+                    </button>
+                    <button onclick="filterRegionQuick('south')" id="filter-south" class="category-filter-btn bg-white text-roamRoyal border border-roamRoyal/15 rounded-full px-5 py-2 text-xs font-bold uppercase tracking-wider transition-all duration-300 hover:border-roamRoyal hover:shadow-md">
+                        🏛️ South India
+                    </button>
+                    <button onclick="filterRegionQuick('north')" id="filter-north" class="category-filter-btn bg-white text-roamRoyal border border-roamRoyal/15 rounded-full px-5 py-2 text-xs font-bold uppercase tracking-wider transition-all duration-300 hover:border-roamRoyal hover:shadow-md">
+                        🏰 North India
+                    </button>
+                    <button onclick="filterRegionQuick('himalayas')" id="filter-himalayas" class="category-filter-btn bg-white text-roamRoyal border border-roamRoyal/15 rounded-full px-5 py-2 text-xs font-bold uppercase tracking-wider transition-all duration-300 hover:border-roamRoyal hover:shadow-md">
+                        🏔️ Himalayas
+                    </button>
+                </div>
+
+                <!-- Search Input -->
+                <div class="relative w-full md:w-80">
+                    <input type="text" id="package-search" onkeyup="searchPackages()" placeholder="Search packages, highlights..." class="w-full bg-roamMarble/30 border border-roamRoyal/10 rounded-full px-6 py-3 pl-12 text-xs text-roamRoyal font-medium focus:outline-none focus:border-roamRoyal focus:bg-white transition-all shadow-inner">
+                    <span class="absolute left-5 top-3.5 text-roamRoyal/50">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Packages Grid -->
+        <div id="packages-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <?php
+            $packagesFile = 'packages.json';
+            $packages = [];
+            if (file_exists($packagesFile)) {
+                $packages = json_decode(file_get_contents($packagesFile), true);
+            }
+            
+            $indiaPackages = array_filter($packages, function($pkg) {
+                return isset($pkg['destination']) && $pkg['destination'] === 'india';
+            });
+
+            if (empty($indiaPackages)):
+            ?>
+                <div class="col-span-full text-center text-gray-500 py-16">
+                    No packages available at this moment.
+                </div>
+            <?php else: ?>
+                <?php foreach ($indiaPackages as $pkg): ?>
+                    <div class="package-card bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500 flex flex-col justify-between group border border-roamRoyal/5" 
+                         data-category="<?php echo htmlspecialchars($pkg['category'] ?? 'adventure'); ?>" 
+                         data-title="<?php echo htmlspecialchars(strtolower($pkg['title'])); ?>" 
+                         data-highlights="<?php echo htmlspecialchars(strtolower(implode(' ', $pkg['highlights']))); ?>"
+                         data-resort="<?php echo htmlspecialchars(strtolower($pkg['resort'])); ?>"
+                         data-region="<?php echo htmlspecialchars($pkg['region'] ?? 'all'); ?>">
+                        
+                        <div class="h-64 overflow-hidden relative">
+                            <img src="<?php echo htmlspecialchars($pkg['image']); ?>" alt="<?php echo htmlspecialchars($pkg['title']); ?>" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out">
+                            <div class="absolute inset-0 bg-gradient-to-t from-roamDark/60 via-transparent to-transparent"></div>
+                            
+                            <!-- Price Badge -->
+                            <span class="absolute top-4 left-4 bg-roamRoyal text-white text-[10px] font-bold tracking-[0.15em] uppercase rounded-full px-4 py-1.5 shadow-md">
+                                $<?php echo number_format($pkg['price']); ?> USD
+                            </span>
+                            
+                            <!-- Category Badge -->
+                            <span class="absolute top-4 right-4 bg-roamGold text-roamDark text-[9px] font-bold tracking-[0.2em] uppercase rounded-full px-3 py-1 shadow-sm">
+                                <?php echo htmlspecialchars($pkg['category'] ?? 'adventure'); ?>
+                            </span>
+
+                            <!-- Duration Badge -->
+                            <span class="absolute bottom-4 right-4 text-white text-[10px] font-medium tracking-wide bg-black/40 backdrop-blur-sm rounded-full px-3 py-1">
+                                📅 <?php echo htmlspecialchars($pkg['duration']); ?>
+                            </span>
+
+                            <!-- Region Badge -->
+                            <?php if (!empty($pkg['region'])): ?>
+                            <span class="absolute bottom-4 left-4 text-white text-[10px] font-medium tracking-wide bg-black/40 backdrop-blur-sm rounded-full px-3 py-1 capitalize">
+                                📍 <?php echo str_replace('-', ' ', htmlspecialchars($pkg['region'])); ?>
+                            </span>
+                            <?php endif; ?>
+                        </div>
+                        
+                        <div class="p-6 md:p-8 flex-1 flex flex-col justify-between">
+                            <div>
+                                <span class="text-roamGold text-[10px] font-bold tracking-[0.15em] uppercase block mb-1">
+                                    <?php echo htmlspecialchars($pkg['resort']); ?>
+                                </span>
+                                <h3 class="font-cinzel text-lg font-bold text-roamRoyal tracking-wide mb-4 group-hover:text-roamGold transition-colors">
+                                    <?php echo htmlspecialchars($pkg['title']); ?>
+                                </h3>
+                                
+                                <ul class="space-y-3 mb-6">
+                                    <?php foreach ($pkg['highlights'] as $hl): ?>
+                                        <li class="flex items-start gap-2 text-xs text-gray-600 font-light leading-relaxed">
+                                            <span class="text-roamGold font-bold mt-0.5">✔</span>
+                                            <span><?php echo htmlspecialchars($hl); ?></span>
+                                        </li>
+                                    <?php endforeach; ?>
+                                </ul>
+                            </div>
+                            
+                            <!-- Controls -->
+                            <div class="pt-5 border-t border-gray-100">
+                                <button onclick="triggerInquiryModal('<?php echo addslashes($pkg['title']); ?>', '<?php echo htmlspecialchars($pkg['duration']); ?>', '<?php echo number_format($pkg['price']); ?>')" class="w-full bg-roamRoyal hover:bg-roamDark text-white rounded-full py-3.5 text-xs font-semibold tracking-wider uppercase transition-all duration-300 text-center shadow-md">
+                                    Book / Inquire Now
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                <?php endforeach; ?>
+            <?php endif; ?>
+        </div>
+    </section>
 
     <!-- Below the Fold Section (Curated Experiences) -->
     <section id="experiences" class="relative z-30 bg-roamMarble py-24 px-6 md:px-12 max-w-7xl mx-auto">
@@ -345,7 +534,7 @@
                             <label for="destination" class="block font-cinzel text-[10px] font-bold text-roamDark tracking-wider uppercase mb-2">Preferred Destination</label>
                             <select id="destination" name="destination" class="w-full bg-roamMarble/30 border border-roamRoyal/10 rounded-xl px-4 py-3 text-xs text-roamDark focus:outline-none focus:border-roamRoyal focus:ring-1 focus:ring-roamRoyal transition-all">
                                 <option value="sri-lanka">Sri Lanka</option>
-                                <option value="maldives">Maldives</option>
+                                <!-- <option value="maldives">Maldives</option> -->
                                 <option value="india" selected>India</option>
                             </select>
                         </div>
@@ -366,6 +555,46 @@
             </div>
         </div>
     </section>
+
+    <!-- Inquiry Modal -->
+    <div id="inquiry-modal" class="fixed inset-0 z-[100] bg-black/60 backdrop-blur-sm hidden items-center justify-center p-6 transition-all duration-300">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-8 shadow-2xl relative max-h-[90vh] overflow-y-auto">
+            <button onclick="closeModal('inquiry-modal')" class="absolute top-6 right-6 text-gray-400 hover:text-gray-900 text-xl font-bold">✕</button>
+            
+            <span class="text-roamGold font-extrabold text-[10px] tracking-[0.3em] uppercase block mb-2">India Journeys</span>
+            <h2 class="font-cinzel text-2xl font-bold text-roamRoyal tracking-wide mb-2" id="inquiry-package-title">PLAN YOUR TRIP</h2>
+            <p class="text-xs text-gray-500 mb-6 font-medium" id="inquiry-package-details"></p>
+            
+            <form onsubmit="submitInquiryForm(event)" class="space-y-4 text-left">
+                <div>
+                    <label class="block text-[10px] font-bold text-gray-500 tracking-wider uppercase mb-1">Your Full Name</label>
+                    <input type="text" id="inquiry-name" required class="w-full bg-roamMarble/30 border border-roamRoyal/10 rounded-xl px-4 py-3 text-xs text-roamDark focus:outline-none focus:border-roamRoyal transition-all" placeholder="Enter name">
+                </div>
+                <div>
+                    <label class="block text-[10px] font-bold text-gray-500 tracking-wider uppercase mb-1">Your Email Address</label>
+                    <input type="email" id="inquiry-email" required class="w-full bg-roamMarble/30 border border-roamRoyal/10 rounded-xl px-4 py-3 text-xs text-roamDark focus:outline-none focus:border-roamRoyal transition-all" placeholder="Enter email">
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-[10px] font-bold text-gray-500 tracking-wider uppercase mb-1">Travel Date</label>
+                        <input type="date" id="inquiry-date" required class="w-full bg-roamMarble/30 border border-roamRoyal/10 rounded-xl px-4 py-3 text-xs text-roamDark focus:outline-none focus:border-roamRoyal transition-all">
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-bold text-gray-500 tracking-wider uppercase mb-1">Guests Count</label>
+                        <input type="number" id="inquiry-guests" min="1" max="50" value="2" required class="w-full bg-roamMarble/30 border border-roamRoyal/10 rounded-xl px-4 py-3 text-xs text-roamDark focus:outline-none focus:border-roamRoyal transition-all">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-[10px] font-bold text-gray-500 tracking-wider uppercase mb-1">Special Requirements</label>
+                    <textarea id="inquiry-notes" rows="3" class="w-full bg-roamMarble/30 border border-roamRoyal/10 rounded-xl px-4 py-3 text-xs text-roamDark focus:outline-none focus:border-roamRoyal transition-all" placeholder="Specify heritage hotel preference, dietary requirements, safari options, etc."></textarea>
+                </div>
+
+                <button type="submit" class="w-full bg-roamRoyal hover:bg-roamDark text-white rounded-full py-4 text-xs font-bold tracking-wider uppercase shadow-lg transition-all duration-300 mt-4">
+                    Send My Inquiry
+                </button>
+            </form>
+        </div>
+    </div>
 
     <!-- Mobile Menu Overlay -->
     <div id="mobile-menu" class="fixed inset-0 bg-roamDark/95 z-[100] flex flex-col justify-center items-center gap-8 text-white text-lg tracking-[0.2em] font-medium transition-all duration-300 opacity-0 pointer-events-none">
@@ -595,6 +824,133 @@
             mobileMenuClose.addEventListener('click', closeMenu);
             mobileNavLinks.forEach(link => {
                 link.addEventListener('click', closeMenu);
+            });
+        }
+
+        // Modal Utility Functions
+        function openModal(id) {
+            const modal = document.getElementById(id);
+            if (modal) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        function closeModal(id) {
+            const modal = document.getElementById(id);
+            if (modal) {
+                modal.classList.remove('flex');
+                modal.classList.add('hidden');
+                document.body.style.overflow = '';
+            }
+        }
+
+        function triggerInquiryModal(title, duration, price) {
+            document.getElementById('inquiry-package-title').innerText = title.toUpperCase();
+            document.getElementById('inquiry-package-details').innerText = "Duration: " + duration + " | Price: $" + price + " USD per person";
+            openModal('inquiry-modal');
+        }
+
+        function submitInquiryForm(event) {
+            event.preventDefault();
+            const name = document.getElementById('inquiry-name').value;
+            const email = document.getElementById('inquiry-email').value;
+            const date = document.getElementById('inquiry-date').value;
+            const guests = document.getElementById('inquiry-guests').value;
+            const notes = document.getElementById('inquiry-notes').value;
+
+            alert("Thank you " + name + "!\n\nYour inquiry for '" + document.getElementById('inquiry-package-title').innerText + "' on " + date + " for " + guests + " guests has been successfully sent to our travel designers.\n\nWe will contact you at " + email + " within 24 hours.");
+            closeModal('inquiry-modal');
+            event.target.reset();
+        }
+
+        // Region groups mapping
+        const regionGroups = {
+            'all':       ['kerala', 'tamil-nadu', 'karnataka', 'goa', 'rajasthan', 'himalayas'],
+            'kerala':    ['kerala'],
+            'south':     ['tamil-nadu', 'karnataka', 'goa'],
+            'north':     ['rajasthan'],
+            'himalayas': ['himalayas'],
+        };
+
+        // Banners associated with quick filters
+        const groupBanners = {
+            'kerala':    'banner-kerala',
+            'south':     'banner-tamil-nadu', // Tamil Nadu is a good representative for South India banner
+            'north':     'banner-rajasthan',
+            'himalayas': 'banner-himalayas'
+        };
+
+        function filterRegionQuick(group) {
+            // Update pill active state
+            const buttons = document.querySelectorAll('.category-filter-btn');
+            buttons.forEach(btn => {
+                btn.classList.remove('bg-roamRoyal', 'text-white', 'shadow-md', 'border-roamRoyal');
+                btn.classList.add('bg-white', 'text-roamRoyal');
+            });
+            const activeBtn = document.getElementById('filter-' + group);
+            if (activeBtn) {
+                activeBtn.classList.remove('bg-white', 'text-roamRoyal');
+                activeBtn.classList.add('bg-roamRoyal', 'text-white', 'shadow-md');
+            }
+
+            // Show/hide region info banners
+            document.querySelectorAll('.region-info-banner').forEach(b => b.classList.add('hidden'));
+            const bannerId = groupBanners[group];
+            if (bannerId) {
+                const banner = document.getElementById(bannerId);
+                if (banner) banner.classList.remove('hidden');
+            }
+
+            // Show/hide cards
+            const allowed = regionGroups[group] || regionGroups['all'];
+            const cards = document.querySelectorAll('.package-card');
+            cards.forEach(card => {
+                const cardRegion = card.getAttribute('data-region') || '';
+                card.style.display = allowed.includes(cardRegion) ? 'flex' : 'none';
+            });
+
+            const searchInput = document.getElementById('package-search');
+            if (searchInput) searchInput.value = '';
+        }
+
+        // Legacy alias
+        function filterCategory(category) { filterRegionQuick(category); }
+
+        // Search Packages
+        function searchPackages() {
+            const searchInput = document.getElementById('package-search');
+            if (!searchInput) return;
+            const query = searchInput.value.toLowerCase().trim();
+            const cards = document.querySelectorAll('.package-card');
+
+            // Reset active pill to "All Tours" when searching
+            const buttons = document.querySelectorAll('.category-filter-btn');
+            buttons.forEach(btn => {
+                btn.classList.remove('bg-roamRoyal', 'text-white', 'shadow-md');
+                btn.classList.add('bg-white', 'text-roamRoyal');
+            });
+            const filterAll = document.getElementById('filter-all');
+            if (filterAll) {
+                filterAll.classList.remove('bg-white', 'text-roamRoyal');
+                filterAll.classList.add('bg-roamRoyal', 'text-white', 'shadow-md');
+            }
+
+            // Hide all region banners when searching
+            document.querySelectorAll('.region-info-banner').forEach(b => b.classList.add('hidden'));
+
+            cards.forEach(card => {
+                const title      = card.getAttribute('data-title')      || '';
+                const highlights = card.getAttribute('data-highlights') || '';
+                const resort     = card.getAttribute('data-resort')     || '';
+                const region     = card.getAttribute('data-region')     || '';
+                const match = !query ||
+                    title.includes(query) ||
+                    highlights.includes(query) ||
+                    resort.includes(query) ||
+                    region.includes(query);
+                card.style.display = match ? 'flex' : 'none';
             });
         }
     </script>

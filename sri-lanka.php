@@ -1,3 +1,8 @@
+<?php
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -22,6 +27,8 @@
     </script>
     <!-- Custom Style Sheet -->
     <link rel="stylesheet" href="style.css">
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
 </head>
 <body class="bg-roamWarm text-roamBronze">
 
@@ -55,9 +62,6 @@
                             <svg class="w-2.5 h-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </button>
                         <div class="country-dropdown-content">
-                            <a href="index.php?country=maldives">
-                                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> Maldives
-                            </a>
                             <a href="index.php?country=sri-lanka">
                                 <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span> Sri Lanka
                             </a>
@@ -72,9 +76,23 @@
                     </div>
 
                     <nav class="hidden md:flex items-center gap-6 text-[10px] md:text-xs tracking-[0.2em]">
+                        <a href="sri-lanka-hotels.php" class="nav-link">HOTELS</a>
+                        <a href="sri-lanka-packages.php" class="nav-link">TOUR PACKAGES</a>
                         <a href="#contact" class="nav-link">PLAN YOUR TRIP</a>
                         <a href="about.php" class="nav-link">ABOUT US</a>
-                        <a href="login.php" id="nav-btn-login" class="border border-roamBronze/40 rounded-full px-4 py-2 hover:bg-roamBronze hover:text-white transition-all duration-300">MEMBER LOGIN</a>
+                        <?php if (isset($_SESSION['role']) && $_SESSION['role'] === 'member'): ?>
+                            <div class="flex items-center gap-2 border border-roamBronze/20 rounded-full px-3 py-1 bg-roamBronze/5">
+                                <div class="w-6 h-6 rounded-full bg-roamBronze text-white flex items-center justify-center font-bold text-xs select-none">
+                                    <?php echo strtoupper(substr($_SESSION['username'], 0, 1)); ?>
+                                </div>
+                                <span class="text-[10px] font-semibold text-roamBronze"><?php echo htmlspecialchars($_SESSION['username']); ?></span>
+                                <a href="logout.php" class="text-[9px] text-roamBronze font-bold uppercase tracking-wider ml-1 hover:underline">Logout</a>
+                            </div>
+                        <?php elseif (isset($_SESSION['role']) && $_SESSION['role'] === 'admin'): ?>
+                            <a href="dashboard.php" class="border border-roamBronze text-roamBronze rounded-full px-4 py-2 hover:bg-roamBronze hover:text-white transition-all duration-300">DASHBOARD</a>
+                        <?php else: ?>
+                            <a href="login.php" id="nav-btn-login" class="border border-roamBronze/40 rounded-full px-4 py-2 hover:bg-roamBronze hover:text-white transition-all duration-300">MEMBER LOGIN</a>
+                        <?php endif; ?>
                     </nav>
 
                     <!-- Hamburger Menu Button -->
@@ -118,7 +136,7 @@
                         <p class="text-[10px] md:text-xs tracking-[0.3em] text-white/90 uppercase mb-8 font-light leading-relaxed">
                             Meaningful journeys, lasting memories.
                         </p>
-                        <a href="#experiences" class="inline-block text-[10px] md:text-xs tracking-[0.2em] font-semibold text-white uppercase border border-white rounded-full px-8 py-3.5 hover:bg-white hover:text-roamDark transition-all duration-300 shadow-lg">
+                        <a href="#packages-section" class="inline-block text-[10px] md:text-xs tracking-[0.2em] font-semibold text-white uppercase border border-white rounded-full px-8 py-3.5 hover:bg-white hover:text-roamDark transition-all duration-300 shadow-lg">
                             Explore Your Sri Lanka Escape
                         </a>
                     </div>
@@ -133,6 +151,289 @@
 
         </div>
     </div>
+
+    <!-- Packages Section -->
+    <section id="packages-section" class="relative z-30 bg-roamWarm py-24 px-6 md:px-12 max-w-7xl mx-auto">
+        <div class="text-center mb-12">
+            <span class="text-roamGold font-semibold text-xs tracking-[0.3em] uppercase block mb-3">EXCLUSIVE ACTIVE ESCAPES</span>
+            <h2 class="font-cinzel text-3xl md:text-5xl font-bold text-roamBronze tracking-wide">
+                CURATED TOURS & PACKAGES
+            </h2>
+            <div class="w-12 h-[1px] bg-roamBronze mx-auto mt-6"></div>
+        </div>
+
+        <!-- Filter Controls & Search Box -->
+        <div class="bg-white rounded-3xl p-6 md:p-8 shadow-sm border border-roamBronze/10 mb-12">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+                <!-- Filter Pills -->
+                <div class="flex flex-wrap gap-2.5 justify-center md:justify-start w-full md:w-auto">
+                    <button onclick="filterCategory('all')" id="filter-all" class="category-filter-btn bg-roamBronze text-white shadow-md border border-roamBronze/10 rounded-full px-5 py-2 text-xs font-bold uppercase tracking-wider transition-all duration-300">
+                        All Tours
+                    </button>
+                    <button onclick="filterCategory('cycling')" id="filter-cycling" class="category-filter-btn bg-white text-roamBronze border border-roamBronze/10 rounded-full px-5 py-2 text-xs font-bold uppercase tracking-wider transition-all duration-300 hover:border-roamBronze hover:bg-roamWarm/55">
+                        Cycling
+                    </button>
+                    <button onclick="filterCategory('hiking')" id="filter-hiking" class="category-filter-btn bg-white text-roamBronze border border-roamBronze/10 rounded-full px-5 py-2 text-xs font-bold uppercase tracking-wider transition-all duration-300 hover:border-roamBronze hover:bg-roamWarm/55">
+                        Hiking
+                    </button>
+                    <button onclick="filterCategory('kayaking')" id="filter-kayaking" class="category-filter-btn bg-white text-roamBronze border border-roamBronze/10 rounded-full px-5 py-2 text-xs font-bold uppercase tracking-wider transition-all duration-300 hover:border-roamBronze hover:bg-roamWarm/55">
+                        Kayaking
+                    </button>
+                    <button onclick="filterCategory('adventure')" id="filter-adventure" class="category-filter-btn bg-white text-roamBronze border border-roamBronze/10 rounded-full px-5 py-2 text-xs font-bold uppercase tracking-wider transition-all duration-300 hover:border-roamBronze hover:bg-roamWarm/55">
+                        Adventure
+                    </button>
+                </div>
+
+                <!-- Search Input -->
+                <div class="relative w-full md:w-80">
+                    <input type="text" id="package-search" onkeyup="searchPackages()" placeholder="Search packages, highlights..." class="w-full bg-roamWarm/50 border border-roamBronze/10 rounded-full px-6 py-3 pl-12 text-xs text-roamBronze font-medium focus:outline-none focus:border-roamBronze focus:bg-white transition-all shadow-inner">
+                    <span class="absolute left-5 top-3.5 text-roamBronze/50">
+                        <!-- Search Icon -->
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Packages Grid -->
+        <div id="packages-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <?php
+            require_once 'config.php';
+            $sriLankaPackages = [];
+            try {
+                $stmt = $pdo->prepare("SELECT * FROM `packages` WHERE `destination` = ? ORDER BY `id` DESC");
+                $stmt->execute(['sri-lanka']);
+                $dbPkgs = $stmt->fetchAll();
+                foreach ($dbPkgs as $p) {
+                    $highlightsArray = array_filter(array_map('trim', explode(',', $p['highlights'])));
+                    $sriLankaPackages[] = [
+                        'id' => $p['id'],
+                        'pkg_id' => $p['pkg_id'],
+                        'title' => $p['title'],
+                        'resort' => $p['resort'],
+                        'duration' => $p['duration'],
+                        'price' => $p['price'],
+                        'member_price' => $p['member_price'],
+                        'category' => $p['category'],
+                        'image' => $p['image'],
+                        'highlights' => $highlightsArray
+                    ];
+                }
+            } catch (PDOException $e) {
+                // ignore
+            }
+            $role = $_SESSION['role'] ?? 'guest';
+
+            if (empty($sriLankaPackages)):
+            ?>
+                <div class="col-span-full text-center text-gray-500 py-16">
+                    No packages available at this moment.
+                </div>
+            <?php else: ?>
+                <?php foreach ($sriLankaPackages as $pkg): ?>
+                    <div class="package-card bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500 flex flex-col justify-between group border border-roamBronze/5" 
+                         data-category="<?php echo htmlspecialchars($pkg['category'] ?? 'adventure'); ?>" 
+                         data-title="<?php echo htmlspecialchars(strtolower($pkg['title'])); ?>" 
+                         data-highlights="<?php echo htmlspecialchars(strtolower(implode(' ', $pkg['highlights']))); ?>"
+                         data-resort="<?php echo htmlspecialchars(strtolower($pkg['resort'])); ?>">
+                        
+                        <div class="h-64 overflow-hidden relative">
+                            <img src="<?php echo htmlspecialchars($pkg['image']); ?>" alt="<?php echo htmlspecialchars($pkg['title']); ?>" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out">
+                            <div class="absolute inset-0 bg-gradient-to-t from-roamDark/60 via-transparent to-transparent"></div>
+                            
+                            <!-- Price Badge -->
+                            <span class="absolute top-4 left-4 bg-roamBronze text-white text-[10px] font-bold tracking-[0.15em] uppercase rounded-full px-4 py-1.5 shadow-md">
+                                <?php if ($role === 'member'): ?>
+                                    <span class="line-through text-white/60 mr-1">$<?php echo number_format($pkg['price']); ?></span>
+                                    <span class="text-roamGold font-black">$<?php echo number_format($pkg['member_price']); ?> USD</span>
+                                <?php else: ?>
+                                    $<?php echo number_format($pkg['price']); ?> USD
+                                <?php endif; ?>
+                            </span>
+                            
+                            <!-- Category Badge -->
+                            <span class="absolute top-4 right-4 bg-roamGold text-roamDark text-[9px] font-bold tracking-[0.2em] uppercase rounded-full px-3 py-1 shadow-sm">
+                                <?php echo htmlspecialchars($pkg['category'] ?? 'adventure'); ?>
+                            </span>
+
+                            <!-- Duration Badge -->
+                            <span class="absolute bottom-4 right-4 text-white text-[10px] font-medium tracking-wide bg-black/40 backdrop-blur-sm rounded-full px-3 py-1">
+                                📅 <?php echo htmlspecialchars($pkg['duration']); ?>
+                            </span>
+                        </div>
+                        
+                        <div class="p-6 md:p-8 flex-1 flex flex-col justify-between">
+                            <div>
+                                <span class="text-roamGold text-[10px] font-bold tracking-[0.15em] uppercase block mb-1">
+                                    <?php echo htmlspecialchars($pkg['resort']); ?>
+                                </span>
+                                <h3 class="font-cinzel text-lg font-bold text-roamBronze tracking-wide mb-4 group-hover:text-roamGold transition-colors">
+                                    <?php echo htmlspecialchars($pkg['title']); ?>
+                                </h3>
+                                
+                                <ul class="space-y-3 mb-6">
+                                    <?php foreach ($pkg['highlights'] as $hl): ?>
+                                        <li class="flex items-start gap-2 text-xs text-gray-600 font-light leading-relaxed">
+                                            <span class="text-roamGold font-bold mt-0.5">✔</span>
+                                            <span><?php echo htmlspecialchars($hl); ?></span>
+                                        </li>
+                                    <?php endforeach; ?>
+                                </ul>
+                            </div>
+                            
+                            <!-- Controls -->
+                            <div class="pt-5 border-t border-gray-100">
+                                <button onclick="triggerInquiryModal('<?php echo addslashes($pkg['title']); ?>', '<?php echo htmlspecialchars($pkg['duration']); ?>', '<?php echo number_format($role === 'member' ? $pkg['member_price'] : $pkg['price']); ?>')" class="w-full bg-roamBronze hover:bg-roamDark text-white rounded-full py-3.5 text-xs font-semibold tracking-wider uppercase transition-all duration-300 text-center shadow-md">
+                                    Book / Inquire Now
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                <?php endforeach; ?>
+            <?php endif; ?>
+        </div>
+
+        <!-- View More Packages Button -->
+        <div class="mt-12 text-center">
+            <a href="sri-lanka-packages.php" class="inline-flex items-center gap-3 bg-roamBronze hover:bg-roamDark text-white font-semibold text-xs tracking-[0.2em] uppercase rounded-full px-8 py-4 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5">
+                <span>View All Tour Packages</span>
+                <svg class="w-4 h-4 text-roamGold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+            </a>
+        </div>
+    </section>
+
+    <!-- Best Hotels in Sri Lanka Section -->
+    <section id="hotels-section" class="relative z-30 bg-white py-24 px-6 md:px-12">
+        <div class="max-w-7xl mx-auto">
+            <?php
+            $hotelsList = file_exists('hotels.php') ? include('hotels.php') : [];
+            $districtsMap = [];
+            if (!empty($hotelsList)) {
+                foreach ($hotelsList as $h) {
+                    if (isset($h['district']) && isset($h['district_name']) && !isset($districtsMap[$h['district']])) {
+                        $districtsMap[$h['district']] = $h['district_name'];
+                    }
+                }
+            }
+            ?>
+            <div class="text-center mb-10">
+                <span class="text-roamGold font-semibold text-xs tracking-[0.3em] uppercase block mb-3">ACCOMMODATION & LUXURY RETREATS</span>
+                <h2 class="font-cinzel text-3xl md:text-5xl font-bold text-roamBronze tracking-wide">
+                    BEST HOTELS IN SRI LANKA
+                </h2>
+                <div class="w-12 h-[1px] bg-roamBronze mx-auto mt-6"></div>
+            </div>
+
+            <!-- Mobile District Dropdown Filter -->
+            <div class="block md:hidden mb-8 max-w-xs mx-auto px-4">
+                <label for="mobile-district-select" class="block text-[10px] font-bold tracking-[0.2em] uppercase text-roamBronze/70 mb-2 text-center">Filter By District:</label>
+                <div class="relative">
+                    <select id="mobile-district-select" onchange="filterHotels(this.value)" class="w-full bg-roamWarm border border-roamBronze/20 text-roamBronze text-xs font-bold uppercase tracking-wider rounded-full py-3 pl-6 pr-10 focus:outline-none focus:border-roamBronze shadow-sm appearance-none text-left cursor-pointer">
+                        <option value="all">ALL DISTRICTS (25)</option>
+                        <?php foreach ($districtsMap as $distSlug => $distName): ?>
+                            <option value="<?php echo htmlspecialchars($distSlug); ?>" class="text-left font-semibold">
+                                <?php echo htmlspecialchars($distName); ?>
+                            </option>
+                        <?php endforeach; ?>
+                    </select>
+                    <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-roamBronze">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Desktop District Filter Pills -->
+            <div class="hidden md:flex flex-wrap gap-2.5 justify-center mb-12 max-w-6xl mx-auto px-2">
+                <button onclick="filterHotels('all')" id="hotel-filter-all" class="hotel-filter-btn bg-roamBronze text-white shadow-md border border-roamBronze/10 rounded-full px-5 py-2 text-xs font-bold uppercase tracking-wider transition-all duration-300">
+                    All Districts
+                </button>
+                <?php foreach ($districtsMap as $distSlug => $distName): ?>
+                    <button onclick="filterHotels('<?php echo htmlspecialchars($distSlug); ?>')" id="hotel-filter-<?php echo htmlspecialchars($distSlug); ?>" class="hotel-filter-btn bg-roamWarm text-roamBronze border border-roamBronze/10 rounded-full px-5 py-2 text-xs font-bold uppercase tracking-wider transition-all duration-300 hover:border-roamBronze hover:bg-white">
+                        <?php echo htmlspecialchars($distName); ?>
+                    </button>
+                <?php endforeach; ?>
+            </div>
+
+            <!-- External Navigation Bar (Placed Above Cards) -->
+            <div class="flex items-center justify-end gap-3 mb-6 px-2 max-w-7xl mx-auto">
+                <button id="hotel-prev-btn" aria-label="Previous Slide" class="w-10 h-10 md:w-11 md:h-11 rounded-full bg-white border border-roamBronze/20 text-roamBronze flex items-center justify-center shadow-md hover:bg-roamBronze hover:text-white transition-all cursor-pointer">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+                </button>
+                <button id="hotel-next-btn" aria-label="Next Slide" class="w-10 h-10 md:w-11 md:h-11 rounded-full bg-white border border-roamBronze/20 text-roamBronze flex items-center justify-center shadow-md hover:bg-roamBronze hover:text-white transition-all cursor-pointer">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                </button>
+            </div>
+
+            <!-- Swiper Slider Container -->
+            <div class="swiper hotel-swiper relative px-2">
+                <div class="swiper-wrapper">
+                    <?php
+                    if (!empty($hotelsList)):
+                        foreach ($hotelsList as $hotel):
+                    ?>
+                        <div class="swiper-slide h-auto hotel-slide" data-district="<?php echo htmlspecialchars($hotel['district']); ?>">
+                            <div class="bg-roamWarm/40 rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500 flex flex-col justify-between h-full group border border-roamBronze/10">
+                                <div>
+                                    <div class="h-48 sm:h-56 md:h-64 overflow-hidden relative">
+                                        <img src="<?php echo htmlspecialchars($hotel['image']); ?>" alt="<?php echo htmlspecialchars($hotel['name']); ?>" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out">
+                                        <div class="absolute inset-0 bg-gradient-to-t from-roamDark/60 via-transparent to-transparent"></div>
+                                        
+                                        <!-- District Badge -->
+                                        <span class="absolute top-3 left-3 md:top-4 md:left-4 bg-roamBronze text-white text-[10px] font-bold tracking-[0.15em] uppercase rounded-full px-3 py-1 md:px-3.5 md:py-1.5 shadow-md">
+                                            <?php echo htmlspecialchars($hotel['district_name']); ?>
+                                        </span>
+                                    </div>
+                                    
+                                    <div class="p-5 md:p-8 pb-3">
+                                        <span class="text-roamGold text-[10px] font-bold tracking-[0.15em] uppercase block mb-1">
+                                            <?php echo htmlspecialchars($hotel['location']); ?>
+                                        </span>
+                                        <h3 class="font-cinzel text-lg md:text-xl font-bold text-roamBronze tracking-wide mb-2 md:mb-3 group-hover:text-roamGold transition-colors">
+                                            <?php echo htmlspecialchars($hotel['name']); ?>
+                                        </h3>
+                                        
+                                        <p class="text-xs md:text-sm text-gray-600 font-light leading-relaxed mb-4">
+                                            <?php echo htmlspecialchars($hotel['description']); ?>
+                                        </p>
+                                        
+                                        <!-- Available Activities -->
+                                        <div class="mb-2">
+                                            <span class="text-[10px] font-bold tracking-wider text-roamBronze/70 uppercase block mb-1.5">Available Activities:</span>
+                                            <div class="flex flex-wrap gap-1.5">
+                                                <?php foreach ($hotel['activities'] as $act): ?>
+                                                    <span class="bg-white/80 border border-roamBronze/15 text-roamBronze text-[10px] font-medium px-2.5 py-0.5 md:py-1 rounded-full shadow-2xs">
+                                                        ✨ <?php echo htmlspecialchars($act); ?>
+                                                    </span>
+                                                <?php endforeach; ?>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="p-5 md:p-8 pt-0 mt-auto">
+                                    <button onclick="triggerHotelInquiryModal('<?php echo addslashes($hotel['name']); ?>', '<?php echo addslashes($hotel['district_name']); ?>', '<?php echo addslashes($hotel['location']); ?>')" class="w-full bg-roamBronze hover:bg-roamDark text-white rounded-full py-3 md:py-3.5 text-xs font-semibold tracking-wider uppercase transition-all duration-300 text-center shadow-md flex items-center justify-center gap-2">
+                                        <span>Book Now</span>
+                                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    <?php 
+                        endforeach; 
+                    endif; 
+                    ?>
+                </div>
+            </div>
+
+            <!-- View More Hotels Button -->
+            <div class="mt-12 text-center">
+                <a href="sri-lanka-hotels.php" class="inline-flex items-center gap-3 bg-roamBronze hover:bg-roamDark text-white font-semibold text-xs tracking-[0.2em] uppercase rounded-full px-8 py-4 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5">
+                    <span>View All Hotels in Sri Lanka</span>
+                    <svg class="w-4 h-4 text-roamGold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                </a>
+            </div>
+        </div>
+    </section>
 
     <!-- Below the Fold Section (Curated Experiences) -->
     <section id="experiences" class="relative z-30 bg-roamWarm py-24 px-6 md:px-12 max-w-7xl mx-auto">
@@ -345,7 +646,7 @@
                             <label for="destination" class="block font-cinzel text-[10px] font-bold text-roamDark tracking-wider uppercase mb-2">Preferred Destination</label>
                             <select id="destination" name="destination" class="w-full bg-roamWarm/30 border border-roamBronze/10 rounded-xl px-4 py-3 text-xs text-roamDark focus:outline-none focus:border-roamBronze focus:ring-1 focus:ring-roamBronze transition-all">
                                 <option value="sri-lanka" selected>Sri Lanka</option>
-                                <option value="maldives">Maldives</option>
+                                <!-- <option value="maldives">Maldives</option> -->
                                 <option value="india">India</option>
                             </select>
                         </div>
@@ -367,6 +668,91 @@
         </div>
     </section>
 
+    <!-- Inquiry Modal -->
+    <div id="inquiry-modal" class="fixed inset-0 z-[100] bg-black/60 backdrop-blur-sm hidden items-center justify-center p-6 transition-all duration-300">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-8 shadow-2xl relative max-h-[90vh] overflow-y-auto">
+            <button onclick="closeModal('inquiry-modal')" class="absolute top-6 right-6 text-gray-400 hover:text-gray-900 text-xl font-bold">✕</button>
+            
+            <span class="text-roamGold font-extrabold text-[10px] tracking-[0.3em] uppercase block mb-2">Sri Lanka Expeditions</span>
+            <h2 class="font-cinzel text-2xl font-bold text-roamBronze tracking-wide mb-2" id="inquiry-package-title">PLAN YOUR TRIP</h2>
+            <p class="text-xs text-gray-500 mb-6 font-medium" id="inquiry-package-details"></p>
+            
+            <form onsubmit="submitInquiryForm(event)" class="space-y-4 text-left">
+                <div>
+                    <label class="block text-[10px] font-bold text-gray-500 tracking-wider uppercase mb-1">Your Full Name</label>
+                    <input type="text" id="inquiry-name" required class="w-full bg-roamWarm/50 border border-roamBronze/10 rounded-xl px-4 py-3 text-xs text-roamBronze focus:outline-none focus:border-roamBronze transition-all" placeholder="Enter name">
+                </div>
+                <div>
+                    <label class="block text-[10px] font-bold text-gray-500 tracking-wider uppercase mb-1">Your Email Address</label>
+                    <input type="email" id="inquiry-email" required class="w-full bg-roamWarm/50 border border-roamBronze/10 rounded-xl px-4 py-3 text-xs text-roamBronze focus:outline-none focus:border-roamBronze transition-all" placeholder="Enter email">
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-[10px] font-bold text-gray-500 tracking-wider uppercase mb-1">Travel Date</label>
+                        <input type="date" id="inquiry-date" required class="w-full bg-roamWarm/50 border border-roamBronze/10 rounded-xl px-4 py-3 text-xs text-roamBronze focus:outline-none focus:border-roamBronze transition-all">
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-bold text-gray-500 tracking-wider uppercase mb-1">Guests Count</label>
+                        <input type="number" id="inquiry-guests" min="1" max="50" value="2" required class="w-full bg-roamWarm/50 border border-roamBronze/10 rounded-xl px-4 py-3 text-xs text-roamBronze focus:outline-none focus:border-roamBronze transition-all">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-[10px] font-bold text-gray-500 tracking-wider uppercase mb-1">Special Requirements</label>
+                    <textarea id="inquiry-notes" rows="3" class="w-full bg-roamWarm/50 border border-roamBronze/10 rounded-xl px-4 py-3 text-xs text-roamBronze focus:outline-none focus:border-roamBronze transition-all" placeholder="Specify food preferences, cycling experience levels, E-bike upgrades, etc."></textarea>
+                </div>
+
+                <button type="submit" class="w-full bg-roamBronze hover:bg-roamDark text-white rounded-full py-4 text-xs font-bold tracking-wider uppercase shadow-lg transition-all duration-300 mt-4">
+                    Send My Inquiry
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Hotel WhatsApp Inquiry Modal -->
+    <div id="hotel-inquiry-modal" class="fixed inset-0 z-[100] bg-black/60 backdrop-blur-sm hidden items-center justify-center p-6 transition-all duration-300">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-8 shadow-2xl relative max-h-[90vh] overflow-y-auto">
+            <button onclick="closeModal('hotel-inquiry-modal')" class="absolute top-6 right-6 text-gray-400 hover:text-gray-900 text-xl font-bold">✕</button>
+            
+            <span class="text-roamGold font-extrabold text-[10px] tracking-[0.3em] uppercase block mb-2">Luxury Accommodation Booking</span>
+            <h2 class="font-cinzel text-2xl font-bold text-roamBronze tracking-wide mb-1" id="hotel-modal-title">BOOK HOTEL</h2>
+            <p class="text-xs text-gray-500 mb-6 font-medium" id="hotel-modal-details"></p>
+            
+            <form onsubmit="submitHotelInquiryForm(event)" class="space-y-4 text-left">
+                <input type="hidden" id="hotel-name-input">
+                <input type="hidden" id="hotel-district-input">
+                <input type="hidden" id="hotel-location-input">
+
+                <div>
+                    <label class="block text-[10px] font-bold text-gray-500 tracking-wider uppercase mb-1">Your Full Name</label>
+                    <input type="text" id="hotel-guest-name" required class="w-full bg-roamWarm/50 border border-roamBronze/10 rounded-xl px-4 py-3 text-xs text-roamBronze focus:outline-none focus:border-roamBronze transition-all" placeholder="Enter full name">
+                </div>
+                <div>
+                    <label class="block text-[10px] font-bold text-gray-500 tracking-wider uppercase mb-1">Your Email Address</label>
+                    <input type="email" id="hotel-guest-email" required class="w-full bg-roamWarm/50 border border-roamBronze/10 rounded-xl px-4 py-3 text-xs text-roamBronze focus:outline-none focus:border-roamBronze transition-all" placeholder="Enter email address">
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-[10px] font-bold text-gray-500 tracking-wider uppercase mb-1">Check-in Date</label>
+                        <input type="date" id="hotel-checkin-date" required class="w-full bg-roamWarm/50 border border-roamBronze/10 rounded-xl px-4 py-3 text-xs text-roamBronze focus:outline-none focus:border-roamBronze transition-all">
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-bold text-gray-500 tracking-wider uppercase mb-1">Number of Guests</label>
+                        <input type="number" id="hotel-guests-count" min="1" max="50" value="2" required class="w-full bg-roamWarm/50 border border-roamBronze/10 rounded-xl px-4 py-3 text-xs text-roamBronze focus:outline-none focus:border-roamBronze transition-all">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-[10px] font-bold text-gray-500 tracking-wider uppercase mb-1">Special Notes / Requests</label>
+                    <textarea id="hotel-special-notes" rows="3" class="w-full bg-roamWarm/50 border border-roamBronze/10 rounded-xl px-4 py-3 text-xs text-roamBronze focus:outline-none focus:border-roamBronze transition-all" placeholder="Room preferences, extra bed, meal plans, airport transfer..."></textarea>
+                </div>
+
+                <button type="submit" class="w-full bg-emerald-700 hover:bg-emerald-800 text-white rounded-full py-4 text-xs font-bold tracking-wider uppercase shadow-lg transition-all duration-300 mt-4 flex items-center justify-center gap-2">
+                    <span>Inquire via WhatsApp</span>
+                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+                </button>
+            </form>
+        </div>
+    </div>
+
     <!-- Mobile Menu Overlay -->
     <div id="mobile-menu" class="fixed inset-0 bg-roamDark/95 z-[100] flex flex-col justify-center items-center gap-8 text-white text-lg tracking-[0.2em] font-medium transition-all duration-300 opacity-0 pointer-events-none">
         <button id="mobile-menu-close" class="absolute top-6 right-6 p-2 hover:opacity-75 transition-opacity" aria-label="Close menu">
@@ -374,9 +760,23 @@
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12"></path>
             </svg>
         </button>
+        <a href="sri-lanka-hotels.php" class="mobile-nav-link hover:text-roamGold transition-colors">HOTELS</a>
+        <a href="sri-lanka-packages.php" class="mobile-nav-link hover:text-roamGold transition-colors">TOUR PACKAGES</a>
         <a href="#contact" class="mobile-nav-link hover:text-roamGold transition-colors">PLAN YOUR TRIP</a>
         <a href="about.php" class="mobile-nav-link hover:text-roamGold transition-colors">ABOUT US</a>
-        <a href="login.php" class="mobile-nav-link border border-white/40 rounded-full px-6 py-3 hover:bg-white hover:text-roamDark transition-all duration-300">MEMBER LOGIN</a>
+        <?php if (isset($_SESSION['role']) && $_SESSION['role'] === 'member'): ?>
+            <div class="flex flex-col items-center gap-2 bg-white/5 border border-white/10 rounded-3xl p-4 min-w-[200px]">
+                <div class="w-10 h-10 rounded-full bg-roamGold text-roamDark flex items-center justify-center font-bold text-sm select-none">
+                    <?php echo strtoupper(substr($_SESSION['username'], 0, 1)); ?>
+                </div>
+                <span class="text-xs font-semibold text-white tracking-wider"><?php echo htmlspecialchars($_SESSION['username']); ?></span>
+                <a href="logout.php" class="text-[10px] text-roamGold font-bold uppercase tracking-wider mt-1 hover:underline">Logout</a>
+            </div>
+        <?php elseif (isset($_SESSION['role']) && $_SESSION['role'] === 'admin'): ?>
+            <a href="dashboard.php" class="mobile-nav-link text-roamGold transition-colors">DASHBOARD</a>
+        <?php else: ?>
+            <a href="login.php" class="mobile-nav-link border border-white/40 rounded-full px-6 py-3 hover:bg-white hover:text-roamDark transition-all duration-300">MEMBER LOGIN</a>
+        <?php endif; ?>
     </div>
 
     <!-- Footer -->
@@ -619,6 +1019,216 @@
             mobileNavLinks.forEach(link => {
                 link.addEventListener('click', closeMenu);
             });
+        }
+
+        // Modal Utility Functions
+        function openModal(id) {
+            const modal = document.getElementById(id);
+            if (modal) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        function closeModal(id) {
+            const modal = document.getElementById(id);
+            if (modal) {
+                modal.classList.remove('flex');
+                modal.classList.add('hidden');
+                document.body.style.overflow = '';
+            }
+        }
+
+        function triggerInquiryModal(title, duration, price) {
+            document.getElementById('inquiry-package-title').innerText = title.toUpperCase();
+            document.getElementById('inquiry-package-details').innerText = "Duration: " + duration + " | Price: $" + price + " USD per person";
+            openModal('inquiry-modal');
+        }
+
+        function submitInquiryForm(event) {
+            event.preventDefault();
+            const name = document.getElementById('inquiry-name').value;
+            const email = document.getElementById('inquiry-email').value;
+            const date = document.getElementById('inquiry-date').value;
+            const guests = document.getElementById('inquiry-guests').value;
+            const notes = document.getElementById('inquiry-notes').value;
+
+            alert("Thank you " + name + "!\n\nYour inquiry for '" + document.getElementById('inquiry-package-title').innerText + "' on " + date + " for " + guests + " guests has been successfully sent to our travel designers.\n\nWe will contact you at " + email + " within 24 hours.");
+            closeModal('inquiry-modal');
+            event.target.reset();
+        }
+
+        // Category Filter
+        function filterCategory(category) {
+            const buttons = document.querySelectorAll('.category-filter-btn');
+            buttons.forEach(btn => {
+                btn.classList.remove('bg-roamBronze', 'text-white', 'shadow-md');
+                btn.classList.add('bg-white', 'text-roamBronze');
+            });
+            
+            const activeBtn = document.getElementById('filter-' + category);
+            if (activeBtn) {
+                activeBtn.classList.remove('bg-white', 'text-roamBronze');
+                activeBtn.classList.add('bg-roamBronze', 'text-white', 'shadow-md');
+            }
+
+            const cards = document.querySelectorAll('.package-card');
+            cards.forEach(card => {
+                const cardCategory = card.getAttribute('data-category');
+                if (category === 'all' || cardCategory === category) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+            const searchInput = document.getElementById('package-search');
+            if (searchInput) searchInput.value = '';
+        }
+
+        // Search Packages
+        function searchPackages() {
+            const searchInput = document.getElementById('package-search');
+            if (!searchInput) return;
+            const query = searchInput.value.toLowerCase().trim();
+            const cards = document.querySelectorAll('.package-card');
+
+            const buttons = document.querySelectorAll('.category-filter-btn');
+            buttons.forEach(btn => {
+                btn.classList.remove('bg-roamBronze', 'text-white', 'shadow-md');
+                btn.classList.add('bg-white', 'text-roamBronze');
+            });
+            const filterAll = document.getElementById('filter-all');
+            if (filterAll) {
+                filterAll.classList.remove('bg-white', 'text-roamBronze');
+                filterAll.classList.add('bg-roamBronze', 'text-white', 'shadow-md');
+            }
+
+            cards.forEach(card => {
+                const title = card.getAttribute('data-title');
+                const highlights = card.getAttribute('data-highlights');
+                const resort = card.getAttribute('data-resort');
+                if (title.includes(query) || highlights.includes(query) || resort.includes(query)) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+    </script>
+
+    <!-- Swiper JS CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+    <!-- Hotel Swiper & WhatsApp Booking Logic -->
+    <script>
+        let hotelSwiper;
+
+        function initHotelSwiper() {
+            hotelSwiper = new Swiper('.hotel-swiper', {
+                slidesPerView: 1,
+                spaceBetween: 24,
+                autoplay: {
+                    delay: 2000,
+                    disableOnInteraction: false,
+                    pauseOnMouseEnter: false
+                },
+                loop: true,
+                navigation: {
+                    nextEl: '#hotel-next-btn',
+                    prevEl: '#hotel-prev-btn',
+                },
+                breakpoints: {
+                    640: {
+                        slidesPerView: 2,
+                        spaceBetween: 24
+                    },
+                    1024: {
+                        slidesPerView: 3,
+                        spaceBetween: 30
+                    }
+                }
+            });
+        }
+
+        window.addEventListener('load', () => {
+            initHotelSwiper();
+        });
+
+        // Filter Hotels by District
+        function filterHotels(district) {
+            // Update mobile select dropdown
+            const mobileSelect = document.getElementById('mobile-district-select');
+            if (mobileSelect && mobileSelect.value !== district) {
+                mobileSelect.value = district;
+            }
+
+            // Update desktop filter pills
+            const buttons = document.querySelectorAll('.hotel-filter-btn');
+            buttons.forEach(btn => {
+                btn.classList.remove('bg-roamBronze', 'text-white', 'shadow-md');
+                btn.classList.add('bg-roamWarm', 'text-roamBronze');
+            });
+
+            const activeBtn = document.getElementById('hotel-filter-' + district);
+            if (activeBtn) {
+                activeBtn.classList.remove('bg-roamWarm', 'text-roamBronze');
+                activeBtn.classList.add('bg-roamBronze', 'text-white', 'shadow-md');
+            }
+
+            const slides = document.querySelectorAll('.hotel-slide');
+            slides.forEach(slide => {
+                const slideDistrict = slide.getAttribute('data-district');
+                if (district === 'all' || slideDistrict === district) {
+                    slide.style.display = '';
+                } else {
+                    slide.style.display = 'none';
+                }
+            });
+
+            if (hotelSwiper) {
+                hotelSwiper.update();
+                hotelSwiper.slideToLoop(0);
+            }
+        }
+
+        // Trigger Hotel Inquiry Modal
+        function triggerHotelInquiryModal(hotelName, district, location) {
+            document.getElementById('hotel-modal-title').innerText = hotelName.toUpperCase();
+            document.getElementById('hotel-modal-details').innerText = "District: " + district + " | " + location;
+            document.getElementById('hotel-name-input').value = hotelName;
+            document.getElementById('hotel-district-input').value = district;
+            document.getElementById('hotel-location-input').value = location;
+            openModal('hotel-inquiry-modal');
+        }
+
+        // Submit Hotel Form -> Redirect to WhatsApp
+        function submitHotelInquiryForm(event) {
+            event.preventDefault();
+            const hotelName = document.getElementById('hotel-name-input').value;
+            const district = document.getElementById('hotel-district-input').value;
+            const location = document.getElementById('hotel-location-input').value;
+            const guestName = document.getElementById('hotel-guest-name').value;
+            const guestEmail = document.getElementById('hotel-guest-email').value;
+            const checkinDate = document.getElementById('hotel-checkin-date').value;
+            const guestsCount = document.getElementById('hotel-guests-count').value;
+            const specialNotes = document.getElementById('hotel-special-notes').value;
+
+            const textMessage = 
+                `*Hotel Booking Inquiry - Imugaa Tours*\n\n` +
+                `🏨 *Hotel Name:* ${hotelName}\n` +
+                `📍 *District / Location:* ${district} (${location})\n` +
+                `👤 *Guest Name:* ${guestName}\n` +
+                `📧 *Email:* ${guestEmail}\n` +
+                `📅 *Check-in Date:* ${checkinDate}\n` +
+                `👥 *Guests Count:* ${guestsCount}\n` +
+                `📝 *Special Requests:* ${specialNotes || 'None'}`;
+
+            const whatsappUrl = `https://wa.me/94770000000?text=${encodeURIComponent(textMessage)}`;
+            window.open(whatsappUrl, '_blank');
+
+            closeModal('hotel-inquiry-modal');
+            event.target.reset();
         }
     </script>
 </body>

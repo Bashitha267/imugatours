@@ -49,9 +49,6 @@
                     <svg class="w-2.5 h-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                 </button>
                 <div class="country-dropdown-content">
-                    <a href="index.php?country=maldives">
-                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> Maldives
-                    </a>
                     <a href="index.php?country=sri-lanka">
                         <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span> Sri Lanka
                     </a>
@@ -67,6 +64,8 @@
 
             <nav class="hidden md:flex items-center gap-6 text-[10px] md:text-xs tracking-[0.2em]">
                 <a href="index.php" class="nav-link">HOME</a>
+                <a href="sri-lanka-hotels.php" class="nav-link">HOTELS</a>
+                <a href="sri-lanka-packages.php" class="nav-link">TOUR PACKAGES</a>
                 <a href="login.php" id="nav-btn-login" class="border border-white/40 rounded-full px-4 py-2 hover:bg-white hover:text-roamDark transition-all duration-300">MEMBER LOGIN</a>
             </nav>
 
@@ -87,6 +86,8 @@
             </svg>
         </button>
         <a href="index.php" class="mobile-nav-link hover:text-roamGold transition-colors">HOME</a>
+        <a href="sri-lanka-hotels.php" class="mobile-nav-link hover:text-roamGold transition-colors">HOTELS</a>
+        <a href="sri-lanka-packages.php" class="mobile-nav-link hover:text-roamGold transition-colors">TOUR PACKAGES</a>
         <a href="login.php" class="mobile-nav-link border border-white/40 rounded-full px-6 py-3 hover:bg-white hover:text-roamDark transition-all duration-300">MEMBER LOGIN</a>
     </div>
 
@@ -99,7 +100,7 @@
             </h1>
             <div class="w-16 h-[2px] bg-roamGold mx-auto mb-6"></div>
             <p class="text-xs sm:text-sm md:text-base text-gray-200 font-light max-w-2xl mx-auto leading-relaxed uppercase tracking-widest">
-                A Premier Destination Management Company Specializing in Luxury Experiences Across Sri Lanka, Maldives & India.
+                A Premier Destination Management Company Specializing in Luxury Experiences Across Sri Lanka & India.
             </p>
         </div>
     </section>
@@ -133,7 +134,7 @@
                 </div>
                 <div class="space-y-4 pt-8">
                     <div class="rounded-3xl overflow-hidden shadow-lg aspect-square">
-                        <img src="https://images.unsplash.com/photo-1506929562872-bb421503ef21?q=80&w=600&auto=format&fit=crop" alt="Maldives Ocean" class="w-full h-full object-cover transition-transform duration-700 hover:scale-105">
+                        <img src="https://images.unsplash.com/photo-1506929562872-bb421503ef21?q=80&w=600&auto=format&fit=crop" alt="Indian Ocean" class="w-full h-full object-cover transition-transform duration-700 hover:scale-105">
                     </div>
                     <div class="rounded-3xl overflow-hidden shadow-lg aspect-[3/4]">
                         <img src="https://images.unsplash.com/photo-1524492412937-b28074a5d7da?q=80&w=600&auto=format&fit=crop" alt="India Palace" class="w-full h-full object-cover transition-transform duration-700 hover:scale-105">
@@ -155,7 +156,7 @@
                 <div class="w-12 h-[1px] bg-roamTeal mx-auto mt-6"></div>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 max-w-4xl mx-auto gap-8">
                 <!-- Sri Lanka Card -->
                 <div class="bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500 group card-zoom flex flex-col justify-between">
                     <div class="h-64 overflow-hidden relative">
@@ -175,24 +176,6 @@
                     </div>
                 </div>
 
-                <!-- Maldives Card -->
-                <div class="bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500 group card-zoom flex flex-col justify-between">
-                    <div class="h-64 overflow-hidden relative">
-                        <img src="https://images.unsplash.com/photo-1514282401047-d79a71a590e8?q=80&w=600&auto=format&fit=crop" 
-                             alt="Maldives Private Isles" 
-                             class="w-full h-full object-cover transition-transform duration-700 ease-out">
-                        <div class="absolute inset-0 bg-gradient-to-t from-roamDark/60 to-transparent"></div>
-                        <span class="absolute bottom-4 left-6 text-white font-cinzel text-xl font-bold tracking-wider">MALDIVES</span>
-                    </div>
-                    <div class="p-8 flex-1 flex flex-col justify-between">
-                        <p class="text-xs sm:text-sm text-gray-600 font-light leading-relaxed mb-6">
-                            Ultra-luxury overwater villas floating on crystal clear turquoise waters, private sandbank dinners, and vibrant coral marine life.
-                        </p>
-                        <a href="maldives.php" class="text-xs font-semibold text-roamTeal tracking-wider uppercase border-b border-roamTeal/20 pb-1 hover:border-roamTeal transition-all inline-block w-fit">
-                            Explore Escape →
-                        </a>
-                    </div>
-                </div>
 
                 <!-- India Card -->
                 <div class="bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500 group card-zoom flex flex-col justify-between">
